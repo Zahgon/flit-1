@@ -40,24 +40,7 @@ def _set_zinfo_mode(zinfo, mode):
 
 def zip_timestamp_from_env() -> tuple[int, int, int, int, int, int] | None:
     """Prepare a timestamp from $SOURCE_DATE_EPOCH, if set"""
-    try:
-        # If SOURCE_DATE_EPOCH is set (e.g. by Debian), it's used for
-        # timestamps inside the zip file.
-        t = int(os.environ['SOURCE_DATE_EPOCH'])
-        d = datetime.fromtimestamp(t, timezone.utc)
-    except (KeyError, ValueError):
-        # Otherwise, we'll use the mtime of files, and generated files will
-        # default to 2016-1-1 00:00:00
-        return None
-
-    if d.year >= 1980:
-        log.info("Zip timestamps will be from SOURCE_DATE_EPOCH: %s", d)
-        # zipfile expects a 6-tuple, not a datetime object
-        return d.year, d.month, d.day, d.hour, d.minute, d.second
-    else:
-        log.info("SOURCE_DATE_EPOCH is below the minimum for zip file timestamps")
-        log.info("Zip timestamps will be 1980-01-01 00:00:00")
-        return 1980, 1, 1, 0, 0, 0
+    pass
 
 
 class WheelBuilder:
@@ -93,13 +76,11 @@ class WheelBuilder:
 
     @property
     def dist_info(self):
-        return common.dist_info_name(self.metadata.name, self.metadata.version)
+        pass
 
     @property
     def wheel_filename(self):
-        dist_name = common.normalize_dist_name(self.metadata.name, self.metadata.version)
-        tag = ('py2.' if self.metadata.supports_py2 else '') + 'py3-none-any'
-        return f'{dist_name}-{tag}.whl'
+        pass
 
     def _add_file(self, full_path, rel_path):
         log.debug("Adding %s to zip file", full_path)

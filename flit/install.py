@@ -47,37 +47,12 @@ def test_writable_dir(path):
 
     Uses os.access() on POSIX, tries creating files on Windows.
     """
-    if os.name == 'posix':
-        return os.access(path, os.W_OK)
-
-    return _test_writable_dir_win(path)
+    pass
 
 def _test_writable_dir_win(path):
     # os.access doesn't work on Windows: https://github.com/python/cpython/issues/46780
     # and we can't use tempfile: https://github.com/python/cpython/issues/66305
-    basename = 'accesstest_deleteme_fishfingers_custard_'
-    alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789'
-    for i in range(10):
-        name = basename + ''.join(random.choice(alphabet) for _ in range(6))
-        file = osp.join(path, name)
-        try:
-            with open(file, mode='xb'):
-                pass
-        except FileExistsError:
-            continue
-        except PermissionError:
-            # This could be because there's a directory with the same name.
-            # But it's highly unlikely there's a directory called that,
-            # so we'll assume it's because the parent directory is not writable.
-            return False
-        else:
-            os.unlink(file)
-            return True
-
-    # This should never be reached
-    msg = ('Unexpected condition testing for writable directory {!r}. '
-           'Please open an issue on flit to debug why this occurred.') # pragma: no cover
-    raise OSError(msg.format(path))  # pragma: no cover
+    pass
 
 class RootInstallError(Exception):
     def __str__(self):
@@ -148,25 +123,7 @@ class Installer:
 
         This should be True for system Python, and False in an env.
         """
-        if python == sys.executable:
-            user_site = site.ENABLE_USER_SITE
-            lib_dir = sysconfig.get_path('purelib')
-        else:
-            out = self._run_python(code=
-                ("import sysconfig, site; "
-                 "print(site.ENABLE_USER_SITE); "
-                 "print(sysconfig.get_path('purelib'))"))
-            user_site, lib_dir = out.split('\n', 1)
-            user_site = (user_site.strip() == 'True')
-            lib_dir = lib_dir.strip()
-
-        if not user_site:
-            # No user site packages - probably a virtualenv
-            log.debug('User site packages not available - env install')
-            return False
-
-        log.debug('Checking access to %s', lib_dir)
-        return not test_writable_dir(lib_dir)
+        pass
 
     def install_scripts(self, script_defs, scripts_dir):
         for name, ep in script_defs.items():

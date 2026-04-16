@@ -39,60 +39,12 @@ setup(name={name!r},
 
 def namespace_packages(module: Module):
     """Get parent package names"""
-    name_parts = []
-    for part in module.namespace_package_name.split('.'):
-        name_parts.append(part)
-        yield '.'.join(name_parts)
+    pass
 
 
 def auto_packages(module: Module):
     """Discover subpackages and package_data"""
-    pkgdir = os.path.normpath(str(module.path))
-    pkg_name = module.name
-
-    packages = []
-    if module.in_namespace_package:
-        packages.extend(namespace_packages(module))
-    packages.append(pkg_name)
-
-    pkg_data = defaultdict(list)
-    # Undocumented distutils feature: the empty string matches all package names
-    pkg_data[''].append('*')
-
-    subpkg_paths = set()
-
-    def find_nearest_pkg(rel_path):
-        parts = rel_path.split(os.sep)
-        for i in reversed(range(1, len(parts))):
-            ancestor = '/'.join(parts[:i])
-            if ancestor in subpkg_paths:
-                pkg = '.'.join([pkg_name] + parts[:i])
-                return pkg, '/'.join(parts[i:])
-
-        # Relative to the top-level package
-        return pkg_name, rel_path
-
-    for path, dirnames, filenames in os.walk(pkgdir, topdown=True):
-        if os.path.basename(path) == '__pycache__':
-            continue
-
-        from_top_level = os.path.relpath(path, pkgdir)
-        if from_top_level == '.':
-            continue
-
-        is_subpkg = '__init__.py' in filenames
-        if is_subpkg:
-            subpkg_paths.add(from_top_level)
-            parts = from_top_level.split(os.sep)
-            packages.append('.'.join([pkg_name] + parts))
-        else:
-            pkg, from_nearest_pkg = find_nearest_pkg(from_top_level)
-            pkg_data[pkg].append(pjoin(from_nearest_pkg, '*'))
-
-    # Sort values in pkg_data
-    pkg_data = {k: sorted(v) for (k, v) in pkg_data.items()}
-
-    return sorted(packages), pkg_data
+    pass
 
 
 def include_path(p):
@@ -106,44 +58,12 @@ def _parse_req(requires_dist):
 
     Returns pip-style appropriate for requirements.txt.
     """
-    if ';' in requires_dist:
-        name_version, env_mark = requires_dist.split(';', 1)
-        env_mark = env_mark.strip()
-    else:
-        name_version, env_mark = requires_dist, None
-
-    if '(' in name_version:
-        # turn 'name (X)' and 'name (<X.Y)'
-        # into 'name == X' and 'name < X.Y'
-        name, version = name_version.split('(', 1)
-        name = name.strip()
-        version = version.replace(')', '').strip()
-        if not any(c in version for c in '=<>'):
-            version = '==' + version
-        name_version = name + version
-
-    return name_version, env_mark
+    pass
 
 
 def convert_requires(reqs_by_extra):
     """Regroup requirements by (extra, env_mark)"""
-    grouping = defaultdict(list)
-    for extra, reqs in reqs_by_extra.items():
-        for req in reqs:
-            name_version, env_mark = _parse_req(req)
-            grouping[(extra, env_mark)].append(name_version)
-
-    install_reqs = grouping.pop(('.none',  None), [])
-    extra_reqs = {}
-    for (extra, env_mark), reqs in grouping.items():
-        if extra == '.none':
-            extra = ''
-        if env_mark is None:
-            extra_reqs[extra] = reqs
-        else:
-            extra_reqs[extra + ':' + env_mark] = reqs
-
-    return install_reqs, extra_reqs
+    pass
 
 
 class SdistBuilder(SdistBuilderCore):

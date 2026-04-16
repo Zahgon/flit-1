@@ -100,12 +100,7 @@ class SdistBuilder:
 
     def prep_entry_points(self):
         # Reformat entry points from dict-of-dicts to dict-of-lists
-        res = defaultdict(list)
-        for groupname, group in self.entrypoints.items():
-            for name, ep in sorted(group.items()):
-                res[groupname].append(f'{name} = {ep}')
-
-        return dict(res)
+        pass
 
     def select_files(self):
         """Pick which files from the source tree will be included in the sdist
@@ -153,7 +148,7 @@ class SdistBuilder:
 
     @property
     def dir_name(self):
-        return common.normalize_dist_name(self.metadata.name, self.metadata.version)
+        pass
 
     def build(self, target_dir):
         os.makedirs(str(target_dir), exist_ok=True)

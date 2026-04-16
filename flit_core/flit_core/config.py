@@ -231,11 +231,7 @@ class LoadedConfig:
         self.data_directory = None
 
     def add_scripts(self, scripts_dict):
-        if scripts_dict:
-            if 'console_scripts' in self.entrypoints:
-                raise EntryPointsConflict
-            else:
-                self.entrypoints['console_scripts'] = scripts_dict
+        pass
 
 readme_ext_to_content_type = {
     '.rst': 'text/x-rst',

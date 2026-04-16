@@ -25,15 +25,7 @@ except ImportError:
     curses = None
 
 def _stderr_supports_color():
-    color = False
-    if curses and hasattr(sys.stderr, 'isatty') and sys.stderr.isatty():
-        try:
-            curses.setupterm()
-            if curses.tigetnum("colors") > 0:
-                color = True
-        except Exception:
-            pass
-    return color
+    pass
 
 class LogFormatter(logging.Formatter):
     """Log formatter with colour support
@@ -87,20 +79,7 @@ class LogFormatter(logging.Formatter):
             self.termwidth = 70
 
     def formatMessage(self, record):
-        l = len(record.message)
-        right_text = f'{record.levelname[0]}-{record.name}'
-        if l + len(right_text) < self.termwidth:
-            space = ' ' * (self.termwidth - (l + len(right_text)))
-        else:
-            space = '  '
-
-        if record.levelno in self._colors:
-            start_color = self._colors[record.levelno]
-            end_color = self._normal
-        else:
-            start_color = end_color = ''
-
-        return record.message + space + start_color + right_text + end_color
+        pass
 
 def enable_colourful_output(level=logging.INFO):
     handler = logging.StreamHandler()

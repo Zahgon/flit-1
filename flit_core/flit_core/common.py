@@ -67,10 +67,7 @@ class Module:
 
     @property
     def file(self):
-        if self.is_package:
-            return self.path / '__init__.py'
-        else:
-            return self.path
+        pass
 
     @property
     def version_files(self):
@@ -78,14 +75,7 @@ class Module:
 
         Files later in this list take precedence over earlier ones.
         """
-        if self.is_package:
-            paths = [self.path / '__init__.py']
-            for filename in ('version.py', '_version.py', '__version__.py'):
-                if (self.path / filename).is_file():
-                    paths.insert(0, self.path / filename)
-            return paths
-        else:
-            return [self.path]
+        pass
 
     def iter_files(self):
         """Iterate over the files contained in this module.
@@ -455,10 +445,7 @@ class Metadata:
     @property
     def supports_py2(self):
         """Return True if Requires-Python indicates Python 2 support."""
-        for part in (self.requires_python or "").split(","):
-            if re.search(r"^\s*(>=?|~=|===?)?\s*[3-9]", part):
-                return False
-        return True
+        pass
 
 
 def make_metadata(module, ini_info):

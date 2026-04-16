@@ -36,15 +36,7 @@ class ReadMeHTMLTranslator(HTMLTranslator):  # type: ignore[misc] # docutils is 
         **attributes: Any
     ) -> Any:
         """Override this to add back the width/height attributes."""
-        if tagname == "img":
-            if "width" in node:
-                attributes["width"] = node["width"]
-            if "height" in node:
-                attributes["height"] = node["height"]
-
-        return super().emptytag(
-            node, tagname, suffix, **attributes
-        )
+        pass
 
 
 SETTINGS = {

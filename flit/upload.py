@@ -41,7 +41,7 @@ class RepoDetails:
     def is_pypi(self):
         # Main PyPI (pypi.org) or TestPyPI (test.pypi.org)
         # This is used to guess the URL for the project's HTML page
-        return self.url.rstrip('/').endswith('/legacy')
+        pass
 
 
 def get_repositories(file="~/.pypirc"):

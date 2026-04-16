@@ -27,11 +27,7 @@ def get_data_dir():
     return d / 'flit'
 
 def get_defaults():
-    try:
-        with (get_data_dir() / 'init_defaults.json').open(encoding='utf-8') as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
+    pass
 
 def store_defaults(d):
     data_dir = get_data_dir()
@@ -64,10 +60,10 @@ class IniterBase:
 
     def validate_email(self, s):
         # Properly validating an email address is much more complex
-        return bool(re.match(r'.+@.+', s)) or s == ""
+        pass
 
     def validate_homepage(self, s):
-        return not s or s.startswith(('http://', 'https://'))
+        pass
 
     def guess_module_name(self):
         packages, modules = [], []
